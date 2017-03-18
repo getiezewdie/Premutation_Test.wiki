@@ -19,8 +19,17 @@ for (i in 1:n_permutation){
 } 
 Now, count the number of times the absolute sampled difference is greater than or equal to the absolute observed difference.
 That is:
- n_Diff<-sum(abs(perm_Diff) >= abs(D))
+ n_Diff<-sum(abs(perm_Diff)) >= abs(D)
 Then, the p-value is the proportion of the n_Diff to the number of permutations (n_permutation)
 p-value = n_Diff/n_permutation
 ############################################################################################################
+Similarly, it can be done as:
+# Hypothesis testing using simulation
+# Hypothesis testing using permutation test
+x<-c(9,10,12,6,10,8,6,20,12)# no group
+y<-c(14,15,19,12,13,13,16,14,9,12)# Yes group
+k=100000
+perms<-replicate(k,sample(c(x,y)))
+mymeandifs<-apply(perms[1:9,],2,mean)-apply(perms[10:19,],2,mean)
+sum(abs(mymeandifs))>abs(mean(x)-mean(y))/k
 
