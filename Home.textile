@@ -1,0 +1,26 @@
+Permutation test: it is a non-parametric re-sampling technique that does'n require distribution assumption.
+Steps for conducting permutation test:
+1) find the sample mean for group 1 (X) and group 2 (Y).
+   then find the absolute observed mean difference: D = mean(X) - mean(Y)
+2) Combine the two samples: combined = c(X, Y)
+3) Choose the number of samples or permutations: 
+    n_permutation <-10,000
+4) 
+
+perm_Diff<-NULL
+
+for (i in 1:n_permutation){
+   new_data<-sample (combined, length(combined))
+
+   X_sampled<-new_data[1:length(X)]
+   Y_sampled<-new_data[length(X_sampled)+1:length(combined)]
+ perm_Diff[i]<-mean(X_sample) - mean(Y_sample)
+
+} 
+Now, count the number of times the absolute sampled difference is greater than or equal to the absolute observed difference.
+That is:
+ n_Diff<-sum(abs(perm_Diff) >= abs(D))
+Then, the p-value is the proportion of the n_Diff to the number of permutations (n_permutation)
+p-value = n_Diff/n_permutation
+############################################################################################################
+
